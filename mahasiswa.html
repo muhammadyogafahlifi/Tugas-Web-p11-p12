@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahasiswa — Portal Prodi</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { background: #f1f6f4; }
+.atas { background: #12493f; }
+.btn-utama { --bs-btn-bg: #12493f; --bs-btn-color: #fff; --bs-btn-hover-bg: #0b312a; --bs-btn-hover-color: #fff; }
+.nav-pills { --bs-nav-pills-link-active-bg: #12493f; --bs-nav-link-color: #12493f; }
+.kartu { border-top: 4px solid #d69a1e; }
+@media (min-width: 992px) { .sidebar { top: 4.5rem; } }
+</style>
+</head>
+<body>
+<nav class="navbar atas sticky-top" data-bs-theme="dark"><div class="container-fluid">
+  <button class="btn btn-outline-light btn-sm d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu">Menu</button>
+  <span class="navbar-brand me-auto">Portal Prodi TI</span>
+</div></nav>
+
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 p-0 bg-white border-end">
+    <div class="offcanvas-lg offcanvas-start sticky-lg-top sidebar" tabindex="-1" id="menu" aria-labelledby="judulMenu">
+      <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="judulMenu">Menu</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menu" aria-label="Tutup"></button></div>
+      <div class="offcanvas-body p-lg-3"><nav class="nav nav-pills flex-column w-100" aria-label="Menu utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link active" aria-current="page" href="mahasiswa.html">Mahasiswa</a>
+        <a class="nav-link" href="#">Nilai</a>
+      </nav></div>
+    </div>
+  </aside>
+
+  <main class="col-lg-10 p-3 p-md-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+      <h1 class="h3 mb-0">Daftar Mahasiswa</h1>
+      <button type="button" class="btn btn-utama" data-bs-toggle="modal" data-bs-target="#mTambah">Tambah Mahasiswa</button>
+    </div>
+    <div class="row g-3">
+      <div class="col-xl-8">
+        <div class="row row-cols-1 row-cols-sm-3 g-3 mb-3" id="statistik"></div>
+        <div class="card">
+          <div class="card-body">
+            <label for="cari" class="form-label">Cari NIM atau nama</label>
+            <div class="input-group">
+              <input type="search" id="cari" class="form-control">
+              <select id="filter" class="form-select flex-grow-0 w-auto" aria-label="Filter status"><option value="">Semua</option><option>Aktif</option><option>Cuti</option><option>Non-aktif</option></select>
+            </div>
+            <p id="info" class="small text-body-secondary mt-2 mb-0" aria-live="polite"></p>
+          </div>
+          <div class="table-responsive"><table class="table table-striped align-middle caption-top mb-0">
+            <caption class="px-3">Data mahasiswa Teknik Informatika</caption>
+            <thead><tr><th scope="col">NIM</th><th scope="col">Nama</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead>
+            <tbody id="isi"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="col-xl-4">
+        <div class="card kartu"><div class="card-header"><h2 class="h5 mb-0">Mahasiswa Terbaru</h2></div><ul class="list-group list-group-flush" id="terbaru"></ul></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+
+<div class="modal fade" id="mTambah" tabindex="-1" aria-labelledby="jTambah" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="form">
+    <div class="modal-header"><h1 class="modal-title fs-5" id="jTambah">Tambah Mahasiswa</h1><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body">
+      <div id="galat" class="alert alert-danger d-none" role="alert"></div>
+      <label for="nim" class="form-label">NIM (10 angka)</label><input id="nim" name="nim" class="form-control mb-3" inputmode="numeric" pattern="[0-9]{10}" required>
+      <label for="nama" class="form-label">Nama lengkap</label><input id="nama" name="nama" class="form-control mb-3" pattern=".*\S.*" required>
+      <label for="status" class="form-label">Status</label><select id="status" name="status" class="form-select"><option>Aktif</option><option>Cuti</option><option>Non-aktif</option></select>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-utama">Simpan</button></div>
+  </form></div>
+</div>
+
+<div class="modal fade" id="mDetail" tabindex="-1" aria-labelledby="jDetail" aria-hidden="true">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h1 class="modal-title fs-5" id="jDetail">Detail Mahasiswa</h1><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body"><dl class="row mb-0"><dt class="col-sm-3">NIM</dt><dd class="col-sm-9" id="dNim"></dd><dt class="col-sm-3">Nama</dt><dd class="col-sm-9" id="dNama"></dd></dl></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="mHapus" tabindex="-1" aria-labelledby="jHapus" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h1 class="modal-title fs-5" id="jHapus">Hapus data?</h1><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body" id="hNama"></div>
+    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger" id="ya" data-bs-dismiss="modal">Hapus</button></div>
+  </div></div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3 mt-5">
+  <div id="toast" class="toast text-bg-dark" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body" id="pesan"></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+// Data disimpan di array, tampilan digambar ulang dari array
+let data = [
+  { nim: '2410010011', nama: 'Dewi Lestari', status: 'Aktif' },
+  { nim: '2310010025', nama: 'Budi Santoso', status: 'Cuti' },
+  { nim: '2210010007', nama: 'Andi Pratama', status: 'Non-aktif' }
+];
+const warna = { 'Aktif': 'success', 'Cuti': 'warning', 'Non-aktif': 'secondary' };
+const aman = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const tombol = (m, teks, gaya) => `<button type="button" class="btn btn-sm btn-outline-${gaya.warna} ms-1" data-bs-toggle="modal" data-bs-target="#${gaya.modal}" data-nim="${m.nim}" aria-label="${teks} ${aman(m.nama)}">${teks}</button>`;
+
+function tampil() {
+  const kata = $('cari').value.trim().toLowerCase();
+  const status = $('filter').value;
+  const hasil = data.filter((m) =>
+    (m.nim.includes(kata) || m.nama.toLowerCase().includes(kata)) && (!status || m.status === status));
+
+  $('isi').innerHTML = hasil.map((m) => `<tr><td>${m.nim}</td><th scope="row">${aman(m.nama)}</th>
+    <td><span class="badge text-bg-${warna[m.status]}">${m.status}</span></td>
+    <td class="text-end text-nowrap">${tombol(m, 'Detail', { warna: 'success', modal: 'mDetail' })}${tombol(m, 'Hapus', { warna: 'danger', modal: 'mHapus' })}</td></tr>`).join('');
+  $('info').textContent = `${hasil.length} dari ${data.length} mahasiswa ditampilkan`;
+
+  $('statistik').innerHTML = Object.keys(warna).map((s) => `<div class="col"><div class="card kartu h-100"><div class="card-body">
+    <h2 class="h6">${s}</h2><p class="fs-2 fw-bold mb-0">${data.filter((m) => m.status === s).length}</p></div></div></div>`).join('');
+  $('terbaru').innerHTML = data.slice(0, 3).map((m) => `<li class="list-group-item d-flex justify-content-between align-items-center">${aman(m.nama)}<span class="badge text-bg-dark">20${m.nim.slice(0, 2)}</span></li>`).join('');
+}
+function kabar(teks) {
+  $('pesan').textContent = teks;
+  bootstrap.Toast.getOrCreateInstance($('toast')).show();
+}
+
+$('cari').addEventListener('input', tampil);
+$('filter').addEventListener('change', tampil);
+$('mTambah').addEventListener('shown.bs.modal', () => $('nim').focus());
+$('mTambah').addEventListener('hidden.bs.modal', () => { $('form').reset(); $('galat').classList.add('d-none'); });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const baru = Object.fromEntries(new FormData(e.target));
+  baru.nama = baru.nama.trim();
+  if (data.some((m) => m.nim === baru.nim)) {
+    $('galat').textContent = `NIM ${baru.nim} sudah terdaftar.`;
+    $('galat').classList.remove('d-none');
+    return;
+  }
+  data.unshift(baru);
+  tampil();
+  bootstrap.Modal.getInstance($('mTambah')).hide();
+  kabar(`${baru.nama} ditambahkan.`);
+});
+
+let terpilih;
+const cariData = (e) => data.find((m) => m.nim === e.relatedTarget.dataset.nim);
+$('mDetail').addEventListener('show.bs.modal', (e) => {
+  const m = cariData(e);
+  $('dNim').textContent = m.nim;
+  $('dNama').textContent = m.nama;
+});
+$('mHapus').addEventListener('show.bs.modal', (e) => {
+  terpilih = cariData(e);
+  $('hNama').textContent = terpilih.nama;
+});
+let terhapus = false;
+$('ya').addEventListener('click', () => {
+  data = data.filter((m) => m !== terpilih);
+  terhapus = true;
+  tampil();
+  kabar(`Data ${terpilih.nama} dihapus.`);
+});
+$('mHapus').addEventListener('hidden.bs.modal', () => {
+  if (terhapus) $('cari').focus();
+  terhapus = false;
+});
+tampil();
+</script>
+</body>
+</html>
